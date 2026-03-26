@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[HOOK] Editing a file. Reminders: (1) Never use native <input type=\"number\"> — use NumberPad/NumericInput. (2) Never store kg values in DB — lbs only. (3) verifyJWT must stay true in all Edge Functions. (4) Do not touch vite.config.ts manifest section.'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "grep -rn 'input type=\"number\"\\|input type=.number' . --include='*.tsx' --include='*.ts' --include='*.jsx' 2>/dev/null && echo '[WARNING] Native number input detected — use NumberPad/NumericInput instead' || true"
+          },
+          {
+            "type": "command",
+            "command": "grep -rn 'verifyJWT.*false' . --include='*.ts' 2>/dev/null && echo '[WARNING] verifyJWT is set to false — this MUST be true' || true"
+          }
+        ]
+      }
+    ]
+  }
+}
